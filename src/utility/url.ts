@@ -19,7 +19,11 @@ export const makeUrlAbsolute = (url?: string) => url !== undefined
   : undefined;
 
 export const removeParamsFromUrl = (urlString = '', params: string[]) => {
-  const url = new URL(urlString);
+  const base = process.env.NEXT_PUBLIC_BASE_DOMAIN
+  ? `https://${process.env.NEXT_PUBLIC_BASE_DOMAIN}`
+  : 'http://localhost:3000';
+
+  const url = new URL(urlString, base);
   for (const param of params) {
     url.searchParams.delete(param);
   }
